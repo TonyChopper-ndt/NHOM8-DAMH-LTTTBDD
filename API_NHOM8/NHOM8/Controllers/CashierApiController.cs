@@ -19,45 +19,97 @@ namespace NHOM8.Controllers
         [HttpGet("appointments")]
         public async Task<IActionResult> GetAppointments([FromQuery] DateTime? date = null)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                var appointments = await _repo.GetAppointmentsByDateAsync(date ?? DateTime.Today);
+                return Ok(appointments);
+            }
+            catch (AppException ex)
+            {
+                return StatusCode(ex.StatusCode, new { message = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." });
+            }
         }
 
         // PUT: api/CashierApi/appointments/6/arrive
         [HttpPut("appointments/{appointmentId:int}/arrive")]
         public async Task<IActionResult> ConfirmArrived(int appointmentId)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                await _repo.ConfirmArrivedAsync(appointmentId);
+                return NoContent();
+            }
+            catch (AppException ex)
+            {
+                return StatusCode(ex.StatusCode, new { message = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." });
+            }
         }
 
         // POST: api/CashierApi/payments
         [HttpPost("payments")]
         public async Task<IActionResult> Pay([FromBody] PaymentRequest request)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                var invoice = await _repo.PayAsync(request.AppointmentId, request.CashierId);
+                return StatusCode(201, invoice);
+            }
+            catch (AppException ex)
+            {
+                return StatusCode(ex.StatusCode, new { message = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." });
+            }
         }
 
         // GET: api/CashierApi/payments/4
         [HttpGet("payments/{paymentId:int}")]
         public async Task<IActionResult> GetInvoice(int paymentId)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                var invoice = await _repo.GetInvoiceByIdAsync(paymentId);
+                if (invoice == null)
+                    return NotFound(new { message = "Không tìm thấy hóa đơn." });
+                return Ok(invoice);
+            }
+            catch (AppException ex)
+            {
+                return StatusCode(ex.StatusCode, new { message = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." });
+            }
         }
 
         // GET: api/CashierApi/revenue?date=2026-12-27 (bỏ date = hôm nay)
         [HttpGet("revenue")]
         public async Task<IActionResult> GetRevenue([FromQuery] DateTime? date = null)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                var revenue = await _repo.GetRevenueAsync(date ?? DateTime.Today);
+                return Ok(revenue);
+            }
+            catch (AppException ex)
+            {
+                return StatusCode(ex.StatusCode, new { message = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." });
+            }
         }
     }
 }
