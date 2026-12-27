@@ -1,0 +1,9 @@
+# Build output va cai dat rieng tung may
+.vs/
+bin/
+obj/
+logs/
+*.user
+*.log
+**/appsettings.Local.json
+.env
