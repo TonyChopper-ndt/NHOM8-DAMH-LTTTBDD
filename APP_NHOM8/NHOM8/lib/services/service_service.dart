@@ -22,14 +22,15 @@ class ServiceService {
   }
 
   Future<ServiceModel> addService(ServiceModel service) async {
-    throw const ApiException('Chức năng chưa làm.', 501);
+    final json = await _api.post('/ServiceApi', service.toJson());
+    return ServiceModel.fromJson(json);
   }
 
   Future<void> updateService(ServiceModel service) async {
-    throw const ApiException('Chức năng chưa làm.', 501);
+    await _api.put('/ServiceApi/${service.id}', body: service.toJson());
   }
 
   Future<void> deleteService(int id) async {
-    throw const ApiException('Chức năng chưa làm.', 501);
+    await _api.delete('/ServiceApi/$id');
   }
 }

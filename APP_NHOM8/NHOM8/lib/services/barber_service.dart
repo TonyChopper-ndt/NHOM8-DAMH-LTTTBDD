@@ -26,7 +26,12 @@ class BarberService {
     required String phone,
     required String password,
   }) async {
-    throw const ApiException('Chức năng chưa làm.', 501);
+    final json = await _api.post('/BarberApi', {
+      'fullName': fullName,
+      'phone': phone,
+      'password': password,
+    });
+    return Barber.fromJson(json);
   }
 
   Future<void> updateBarber(
@@ -35,10 +40,14 @@ class BarberService {
     required String phone,
     String? password,
   }) async {
-    throw const ApiException('Chức năng chưa làm.', 501);
+    // password = null thi API giu mat khau cu.
+    await _api.put(
+      '/BarberApi/$id',
+      body: {'fullName': fullName, 'phone': phone, 'password': password},
+    );
   }
 
   Future<void> deleteBarber(int id) async {
-    throw const ApiException('Chức năng chưa làm.', 501);
+    await _api.delete('/BarberApi/$id');
   }
 }
