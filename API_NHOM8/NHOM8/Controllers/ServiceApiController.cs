@@ -59,27 +59,59 @@ namespace NHOM8.Controllers
         [HttpPost]
         public async Task<IActionResult> AddService([FromBody] Service service)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                var created = await _repo.AddServiceAsync(service);
+                return StatusCode(201, created);
+            }
+            catch (AppException ex)
+            {
+                return StatusCode(ex.StatusCode, new { message = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." });
+            }
         }
 
         // PUT: api/ServiceApi/3
         [HttpPut("{id:int}")]
         public async Task<IActionResult> UpdateService(int id, [FromBody] Service service)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                if (id != service.Id)
+                    return BadRequest(new { message = "Dữ liệu gửi lên không đúng." });
+                await _repo.UpdateServiceAsync(service);
+                return NoContent();
+            }
+            catch (AppException ex)
+            {
+                return StatusCode(ex.StatusCode, new { message = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." });
+            }
         }
 
         // DELETE: api/ServiceApi/3
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteService(int id)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                await _repo.DeleteServiceAsync(id);
+                return NoContent();
+            }
+            catch (AppException ex)
+            {
+                return StatusCode(ex.StatusCode, new { message = ex.Message });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." });
+            }
         }
     }
 }
