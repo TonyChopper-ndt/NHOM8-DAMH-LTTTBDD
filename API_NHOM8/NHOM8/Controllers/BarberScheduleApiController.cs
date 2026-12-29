@@ -19,27 +19,39 @@ namespace NHOM8.Controllers
         [HttpGet("barber/{barberId:int}")]
         public async Task<IActionResult> GetToday(int barberId)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                var appointments = await _repo.GetTodayByBarberAsync(barberId);
+                return Ok(appointments);
+            }
+            catch (AppException ex) { return StatusCode(ex.StatusCode, new { message = ex.Message }); }
+            catch (Exception) { return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." }); }
         }
 
         // PUT: api/BarberScheduleApi/7/cutting?barberId=2
         [HttpPut("{appointmentId:int}/cutting")]
         public async Task<IActionResult> StartCutting(int appointmentId, [FromQuery] int barberId)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                await _repo.StartCuttingAsync(appointmentId, barberId);
+                return NoContent();
+            }
+            catch (AppException ex) { return StatusCode(ex.StatusCode, new { message = ex.Message }); }
+            catch (Exception) { return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." }); }
         }
 
         // PUT: api/BarberScheduleApi/7/done?barberId=2
         [HttpPut("{appointmentId:int}/done")]
         public async Task<IActionResult> FinishCutting(int appointmentId, [FromQuery] int barberId)
         {
-            // TODO: viết phần này (xem đoạn mẫu trong file chia việc), xóa 2 dòng dưới
-            await Task.CompletedTask;
-            return StatusCode(501, new { message = "Chức năng chưa làm." });
+            try
+            {
+                await _repo.FinishCuttingAsync(appointmentId, barberId);
+                return NoContent();
+            }
+            catch (AppException ex) { return StatusCode(ex.StatusCode, new { message = ex.Message }); }
+            catch (Exception) { return StatusCode(500, new { message = "Máy chủ gặp lỗi, vui lòng thử lại." }); }
         }
     }
 }
